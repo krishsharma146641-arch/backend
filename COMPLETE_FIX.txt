@@ -1,0 +1,152 @@
+================================================================================
+                    COMPLETE FIX FOR BACKEND ERROR
+================================================================================
+
+PROBLEM:
+--------
+Error: "Failed to establish a new connection: [WinError 10061] 
+No connection could be made because the target machine actively refused it"
+
+This means the BACKEND SERVER is not running!
+
+================================================================================
+                        SOLUTION (EASIEST)
+================================================================================
+
+STEP 1: Start Both Servers
+----------------------------
+Double-click: START_BOTH_SERVERS.bat
+
+This will:
+  - Start Backend on port 8000
+  - Start Frontend on port 8501
+  - Open browser automatically
+
+IMPORTANT: Keep both server windows open!
+
+================================================================================
+                        ALTERNATIVE SOLUTION
+================================================================================
+
+If you prefer to start servers separately:
+
+STEP 1: Start Backend
+----------------------
+Double-click: start_backend.bat
+
+Wait for message: "Application startup complete"
+Keep this window open!
+
+STEP 2: Verify Backend
+----------------------
+Open browser: http://localhost:8000/docs
+You should see API documentation page.
+
+STEP 3: Use Frontend
+--------------------
+Open browser: http://localhost:8501
+Now try uploading NDVI file - it should work!
+
+================================================================================
+                        MANUAL STARTUP (If Batch Files Don't Work)
+================================================================================
+
+Open TWO separate Command Prompt windows:
+
+WINDOW 1 - Backend:
+-------------------
+cd C:\Users\Sanja\Documents\Project
+venv\Scripts\activate
+cd backend
+python -m uvicorn main:app --reload --host 127.0.0.1 --port 8000
+
+Wait for: "Uvicorn running on http://127.0.0.1:8000"
+Keep this window open!
+
+WINDOW 2 - Frontend:
+--------------------
+cd C:\Users\Sanja\Documents\Project
+venv\Scripts\activate
+streamlit run frontend/app.py --server.port 8501 --server.address 0.0.0.0
+
+Keep this window open too!
+
+Then open: http://localhost:8501
+
+================================================================================
+                        VERIFICATION STEPS
+================================================================================
+
+1. Check Backend is Running:
+   - Open: http://localhost:8000/docs
+   - Should show API documentation
+   - If you see it, backend is working!
+
+2. Check Frontend is Running:
+   - Open: http://localhost:8501
+   - Should show AgriDetect interface
+   - If you see it, frontend is working!
+
+3. Test Upload:
+   - Click "Upload NDVI Map"
+   - Upload: data/sample_ndvi.tif
+   - Click "Process NDVI"
+   - Should work without errors!
+
+================================================================================
+                        IMPORTANT NOTES
+================================================================================
+
+✅ BOTH servers must be running:
+   - Backend (port 8000) - Handles API requests
+   - Frontend (port 8501) - Shows the web interface
+
+✅ Keep server windows open:
+   - If you close them, servers stop
+   - You need to restart them
+
+✅ Backend must start BEFORE using frontend:
+   - Frontend needs backend to process files
+   - Backend processes NDVI, zones, disease, etc.
+
+================================================================================
+                        TROUBLESHOOTING
+================================================================================
+
+Problem: "Port 8000 already in use"
+Solution:
+  - Another program is using port 8000
+  - Kill the process or restart computer
+  - Or change port in backend/main.py
+
+Problem: "Module not found"
+Solution:
+  - Make sure virtual environment is activated
+  - Run: pip install -r requirements.txt
+
+Problem: Backend starts but frontend still can't connect
+Solution:
+  - Check backend is on 127.0.0.1:8000 (not 0.0.0.0)
+  - Verify firewall isn't blocking
+  - Try: http://127.0.0.1:8000/docs instead of localhost
+
+================================================================================
+                        QUICK REFERENCE
+================================================================================
+
+Backend URL:    http://localhost:8000
+API Docs:        http://localhost:8000/docs
+Frontend URL:     http://localhost:8501
+
+Start Script:    START_BOTH_SERVERS.bat (starts both)
+Backend Only:    start_backend.bat
+Sample Data:     data/sample_ndvi.tif
+
+================================================================================
+
+THE FIX IS SIMPLE: Just start the backend server!
+
+Double-click START_BOTH_SERVERS.bat and you're good to go!
+
+================================================================================
+

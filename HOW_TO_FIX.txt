@@ -1,0 +1,108 @@
+================================================================================
+                    HOW TO FIX THE BACKEND ERROR
+================================================================================
+
+YOU ARE SEEING THIS ERROR:
+---------------------------
+"Failed to establish a new connection: [WinError 10061] 
+No connection could be made because the target machine actively refused it"
+
+THIS MEANS: The backend server is NOT running!
+
+================================================================================
+                        EASIEST FIX (3 STEPS)
+================================================================================
+
+STEP 1: Double-click this file:
+        START_BOTH_SERVERS.bat
+
+STEP 2: Wait 10 seconds for servers to start
+        (You'll see 2 new windows open)
+
+STEP 3: Go back to your browser and try uploading again
+        It should work now!
+
+================================================================================
+                        WHAT HAPPENS
+================================================================================
+
+When you run START_BOTH_SERVERS.bat:
+
+1. Opens "AgriDetect Backend" window
+   - Shows: "Uvicorn running on http://127.0.0.1:8000"
+   - KEEP THIS WINDOW OPEN!
+
+2. Opens "AgriDetect Frontend" window  
+   - Shows Streamlit server info
+   - KEEP THIS WINDOW OPEN TOO!
+
+3. Opens your browser to http://localhost:8501
+
+================================================================================
+                        VERIFY IT'S WORKING
+================================================================================
+
+1. Check Backend:
+   - Open: http://localhost:8000/docs
+   - Should show API documentation page
+   - If you see it, backend is running!
+
+2. Check Frontend:
+   - Should already be open at http://localhost:8501
+   - You should see the AgriDetect interface
+
+3. Try Upload:
+   - Click "Upload NDVI Map"
+   - Upload: data/sample_ndvi.tif
+   - Click "Process NDVI"
+   - Should work without errors!
+
+================================================================================
+                        IMPORTANT
+================================================================================
+
+✅ KEEP BOTH SERVER WINDOWS OPEN!
+   - If you close them, servers stop
+   - You'll get the error again
+
+✅ Backend must be running BEFORE using frontend
+   - Frontend needs backend to process files
+   - Backend does all the calculations
+
+✅ If you close the windows:
+   - Just run START_BOTH_SERVERS.bat again
+   - Wait for servers to start
+   - Then use the app
+
+================================================================================
+                        ALTERNATIVE (If Batch File Doesn't Work)
+================================================================================
+
+Open TWO Command Prompt windows:
+
+WINDOW 1 - Backend:
+-------------------
+cd C:\Users\Sanja\Documents\Project
+venv\Scripts\activate
+cd backend
+python -m uvicorn main:app --reload --host 127.0.0.1 --port 8000
+
+Wait for: "Uvicorn running on http://127.0.0.1:8000"
+Keep this window open!
+
+WINDOW 2 - Frontend:
+--------------------
+cd C:\Users\Sanja\Documents\Project
+venv\Scripts\activate
+streamlit run frontend/app.py --server.port 8501 --server.address 0.0.0.0
+
+Keep this window open!
+
+Then open: http://localhost:8501
+
+================================================================================
+
+THAT'S IT! Just start the backend server and everything will work!
+
+================================================================================
+

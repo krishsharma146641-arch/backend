@@ -1,0 +1,78 @@
+================================================================================
+                    IMPORT ERROR - FIXED!
+================================================================================
+
+PROBLEM:
+--------
+ImportError: attempted relative import with no known parent package
+
+This happened because uvicorn was run from the backend directory,
+but the code uses relative imports (from .routes import ...)
+
+================================================================================
+                        SOLUTION APPLIED
+================================================================================
+
+FIXED: Updated batch files to run from project root with correct module path
+
+Changed from:
+  cd backend
+  python -m uvicorn main:app ...
+
+To:
+  (stay in project root)
+  python -m uvicorn backend.main:app ...
+
+This tells Python to:
+  - Run from project root (where backend is a package)
+  - Import backend.main module
+  - Relative imports now work correctly
+
+================================================================================
+                        HOW TO USE
+================================================================================
+
+OPTION 1: Use the Fixed Batch File (EASIEST)
+---------------------------------------------
+Double-click: start_backend.bat
+
+This now runs correctly from the project root!
+
+OPTION 2: Manual Start (From Project Root)
+--------------------------------------------
+cd C:\Users\Sanja\Documents\Project
+venv\Scripts\activate
+python -m uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
+
+IMPORTANT: Run from project root, NOT from backend directory!
+
+================================================================================
+                        VERIFICATION
+================================================================================
+
+After starting, you should see:
+  INFO:     Uvicorn running on http://127.0.0.1:8000
+  INFO:     Application startup complete.
+
+NO MORE IMPORT ERRORS!
+
+Then test:
+  - Open: http://localhost:8000/docs
+  - Should show API documentation
+  - If you see it, backend is working!
+
+================================================================================
+                        FILES UPDATED
+================================================================================
+
+✅ start_backend.bat - Fixed to run from project root
+✅ START_BOTH_SERVERS.bat - Fixed to run from project root
+
+Both now use: backend.main:app instead of main:app
+
+================================================================================
+
+THE ERROR IS FIXED! Just run start_backend.bat again and it will work!
+
+================================================================================
+
